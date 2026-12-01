@@ -44,6 +44,7 @@ def 运行时名字() -> dict:
         '桥跳转': 桥跳转,
         '桥运行': 桥运行,
         '桥并行': 桥并行,
+        '桥主目录': 桥主目录,
         '桥读取': 桥读取,
         '桥新建': 桥新建,
         '桥删除': 桥删除,
@@ -1020,6 +1021,10 @@ def 桥发请求(网址: str, 数据=None, 方法: str = 'POST', 头部: dict | 
     return _发请求(网址, 数据=数据, 方法=方法, 头部=头部, 超时=超时, 重试=重试)
 
 
+def 桥主目录() -> str:
+    return str(Path.home())
+
+
 def 桥读取(路径):
     """读文件：.json 给 JSON 对象，其它给文本文档（相对路径按调用者脚本目录找）"""
     文件 = _定位路径(路径)
@@ -1031,6 +1036,9 @@ def 桥读取(路径):
         return 结构化(文件)
     if 文件.suffix.lower() == '.csv':
         return _读CSV(文件)
+    if 文件.suffix.lower() == '.toml':
+        import tomllib
+        return tomllib.loads(文件.read_text(encoding='utf-8-sig'))
     return 文档(文件)
 
 

@@ -4,7 +4,7 @@
 > **每次使用前，先看 https://github.com/YHSome/bridge-lang/releases 确认是不是最新版**（本文对应 v0.5.0）；版本旧了先升级，再按旧规则写代码容易翻车。
 > 全部内容由 `工具/导出AI参考.py` 从 `转译器/规则/` 生成，**不要在文档里手改规则**。
 
-版本 0.5.0 · 关键字 108 · 内建 80 · 异常 31 · 方法 106 · 模块 22 · 句式糖 51
+版本 0.5.0 · 关键字 108 · 内建 81 · 异常 31 · 方法 129 · 模块 44 · 句式糖 51
 
 ## 1. 一句话原理
 
@@ -117,6 +117,7 @@
 | `打开` | `open` |
 | `运行` | `桥运行` |
 | `并行` | `桥并行` |
+| `主目录` | `桥主目录` |
 | `读取` | `桥读取` |
 | `打开数据库` | `桥打开数据库` |
 | `取网页` | `桥取网页` |
@@ -328,6 +329,29 @@
 | `刷新` | `flush` |
 | `缓冲` | `buffer` |
 | `初始化` | `__init__` |
+| `设` | `set` |
+| `段们` | `sections` |
+| `项们` | `items` |
+| `有段` | `has_section` |
+| `加段` | `add_section` |
+| `删段` | `remove_section` |
+| `有项` | `has_option` |
+| `删项` | `remove_option` |
+| `取整数` | `getint` |
+| `取布尔` | `getboolean` |
+| `取小数` | `getfloat` |
+| `提交` | `submit` |
+| `结果` | `result` |
+| `登录` | `login` |
+| `发送` | `sendmail` |
+| `发消息` | `send_message` |
+| `退出` | `quit` |
+| `加入` | `add` |
+| `迭代` | `iter` |
+| `名字们` | `getnames` |
+| `找` | `find` |
+| `找全部` | `findall` |
+| `关停` | `shutdown` |
 
 ## 4. 模块与成员
 
@@ -389,6 +413,225 @@
 | `空设备` | `DEVNULL` |
 | `超时错误` | `TimeoutExpired` |
 | `完成进程` | `CompletedProcess` |
+
+### `单元测试` → `unittest`
+
+| 桥语言 | Python |
+| --- | --- |
+| `测试用例` | `TestCase` |
+| `主函数` | `main` |
+| `跳过` | `skip` |
+| `预期失败` | `expectedFailure` |
+| `跳过测试` | `SkipTest` |
+| `断言错误` | `AssertionError` |
+
+### `模拟库` → `unittest.mock`
+
+| 桥语言 | Python |
+| --- | --- |
+| `模拟对象` | `Mock` |
+| `魔法模拟` | `MagicMock` |
+| `补丁` | `patch` |
+| `调用` | `call` |
+| `任意` | `ANY` |
+| `副作用` | `side_effect` |
+
+### `并发执行` → `concurrent.futures`
+
+| 桥语言 | Python |
+| --- | --- |
+| `线程池` | `ThreadPoolExecutor` |
+| `进程池` | `ProcessPoolExecutor` |
+| `等待` | `wait` |
+| `全部完成` | `as_completed` |
+| `超时错误` | `TimeoutError` |
+
+### `邮件发送` → `smtplib`
+
+| 桥语言 | Python |
+| --- | --- |
+| `SMTP` | `SMTP` |
+| `加密SMTP` | `SMTP_SSL` |
+| `认证错误` | `SMTPAuthenticationError` |
+| `异常` | `SMTPException` |
+
+### `邮件消息` → `email.message`
+
+| 桥语言 | Python |
+| --- | --- |
+| `邮件消息` | `EmailMessage` |
+| `从字符串` | `message_from_string` |
+| `从字节` | `message_from_bytes` |
+
+### `归档文件` → `tarfile`
+
+| 桥语言 | Python |
+| --- | --- |
+| `打开` | `open` |
+| `添加` | `add` |
+| `解压` | `extractall` |
+| `列出` | `getnames` |
+| `关闭` | `close` |
+
+### `压缩流` → `gzip`
+
+| 桥语言 | Python |
+| --- | --- |
+| `打开` | `open` |
+| `压缩` | `compress` |
+| `解压` | `decompress` |
+| `是压缩` | `is_gzip` |
+
+### `堆操作` → `heapq`
+
+| 桥语言 | Python |
+| --- | --- |
+| `推入` | `heappush` |
+| `弹出` | `heappop` |
+| `建堆` | `heapify` |
+| `替换` | `heapreplace` |
+| `最大几个` | `nlargest` |
+| `最小几个` | `nsmallest` |
+
+### `二分查找` → `bisect`
+
+| 桥语言 | Python |
+| --- | --- |
+| `左` | `bisect_left` |
+| `右` | `bisect_right` |
+| `插入左` | `insort_left` |
+| `插入右` | `insort_right` |
+
+### `XML` → `xml.etree.ElementTree`
+
+| 桥语言 | Python |
+| --- | --- |
+| `解析` | `fromstring` |
+| `解析文件` | `parse` |
+| `元素` | `Element` |
+| `子元素` | `SubElement` |
+| `树` | `ElementTree` |
+| `转文本` | `tostring` |
+
+### `分隔表格` → `csv`
+
+| 桥语言 | Python |
+| --- | --- |
+| `读` | `reader` |
+| `写` | `writer` |
+| `字典读` | `DictReader` |
+| `字典写` | `DictWriter` |
+
+### `文件匹配` → `glob`
+
+| 桥语言 | Python |
+| --- | --- |
+| `全部` | `glob` |
+| `逐个` | `iglob` |
+| `转义` | `escape` |
+
+### `通配` → `fnmatch`
+
+| 桥语言 | Python |
+| --- | --- |
+| `匹配` | `fnmatch` |
+| `过滤` | `filter` |
+| `转正则` | `translate` |
+
+### `配置文件` → `configparser`
+
+| 桥语言 | Python |
+| --- | --- |
+| `解析器` | `ConfigParser` |
+| `错误` | `Error` |
+| `缺段错误` | `NoSectionError` |
+| `缺项错误` | `NoOptionError` |
+
+### `TOML` → `tomllib`
+
+| 桥语言 | Python |
+| --- | --- |
+| `读` | `load` |
+| `读文本` | `loads` |
+| `解码错误` | `TOMLDecodeError` |
+
+### `唯一标识` → `uuid`
+
+| 桥语言 | Python |
+| --- | --- |
+| `一` | `uuid1` |
+| `三` | `uuid3` |
+| `四` | `uuid4` |
+| `五` | `uuid5` |
+| `从字符串` | `UUID` |
+| `域名空间` | `NAMESPACE_DNS` |
+| `网址空间` | `NAMESPACE_URL` |
+| `空空间` | `NAMESPACE_OID` |
+
+### `安全随机` → `secrets`
+
+| 桥语言 | Python |
+| --- | --- |
+| `令牌字节` | `token_bytes` |
+| `令牌文本` | `token_hex` |
+| `网址令牌` | `token_urlsafe` |
+| `选一个` | `choice` |
+| `下方随机` | `randbelow` |
+| `比较` | `compare_digest` |
+
+### `网址工具` → `urllib.parse`
+
+| 桥语言 | Python |
+| --- | --- |
+| `编码` | `quote` |
+| `解码` | `unquote` |
+| `编码字节` | `quote_from_bytes` |
+| `解码字节` | `unquote_to_bytes` |
+| `拼查询` | `urlencode` |
+| `拆查询` | `parse_qs` |
+| `拆查询列表` | `parse_qsl` |
+| `拆网址` | `urlsplit` |
+| `拼网址` | `urlunsplit` |
+| `连接` | `urljoin` |
+| `拆结果` | `ParseResult` |
+
+### `精确小数` → `decimal`
+
+| 桥语言 | Python |
+| --- | --- |
+| `数` | `Decimal` |
+| `上下文` | `getcontext` |
+| `四舍五入` | `ROUND_HALF_UP` |
+| `向下舍入` | `ROUND_DOWN` |
+| `除零错误` | `DivisionByZero` |
+| `无效操作` | `InvalidOperation` |
+
+### `平台信息` → `platform`
+
+| 桥语言 | Python |
+| --- | --- |
+| `系统` | `system` |
+| `版本` | `version` |
+| `机器` | `machine` |
+| `节点` | `node` |
+| `发布` | `release` |
+| `处理器` | `processor` |
+| `Python版本` | `python_version` |
+| `平台` | `platform` |
+| `架构` | `architecture` |
+| `全部信息` | `uname` |
+
+### `函数工具` → `functools`
+
+| 桥语言 | Python |
+| --- | --- |
+| `缓存` | `lru_cache` |
+| `缓存简单` | `cache` |
+| `偏函数` | `partial` |
+| `归约` | `reduce` |
+| `包装` | `wraps` |
+| `全比较` | `total_ordering` |
+| `单分派` | `singledispatch` |
 
 ### `数学` → `math`
 
@@ -459,6 +702,25 @@
 | `完整性错误` | `IntegrityError` |
 | `操作错误` | `OperationalError` |
 | `行` | `Row` |
+
+### `文件系统` → `shutil`
+
+| 桥语言 | Python |
+| --- | --- |
+| `复制` | `copy2` |
+| `复制文件` | `copy2` |
+| `复制内容` | `copyfile` |
+| `复制目录` | `copytree` |
+| `复制权限` | `copymode` |
+| `复制元数据` | `copystat` |
+| `移动` | `move` |
+| `删除目录树` | `rmtree` |
+| `删除目录` | `rmtree` |
+| `磁盘用量` | `disk_usage` |
+| `打包` | `make_archive` |
+| `解压` | `unpack_archive` |
+| `哪找程序` | `which` |
+| `终端大小` | `get_terminal_size` |
 
 ### `日志` → `logging`
 
@@ -588,40 +850,69 @@
 | `是文件` | `isfile` |
 | `是目录` | `isdir` |
 | `是链接` | `islink` |
+| `是绝对` | `isabs` |
+| `是同一文件` | `samefile` |
 | `取目录` | `dirname` |
 | `取文件名` | `basename` |
 | `拆分` | `split` |
 | `拆扩展名` | `splitext` |
+| `拆驱动器` | `splitdrive` |
 | `绝对路径` | `abspath` |
 | `真实路径` | `realpath` |
 | `规范化` | `normpath` |
-| `共通前缀` | `commonprefix` |
-| `是绝对` | `isabs` |
+| `相对路径` | `relpath` |
+| `共同前缀` | `commonprefix` |
+| `主目录` | `expanduser` |
+| `展开变量` | `expandvars` |
 | `大小` | `getsize` |
 | `修改时间` | `getmtime` |
+| `访问时间` | `getatime` |
+| `创建时间` | `getctime` |
 
 ### `系统` → `os`
 
 | 桥语言 | Python |
 | --- | --- |
 | `环境` | `environ` |
+| `环境变量` | `environ` |
 | `取环境` | `getenv` |
+| `取环境变量` | `getenv` |
+| `设环境` | `putenv` |
+| `设环境变量` | `putenv` |
+| `删环境` | `unsetenv` |
+| `删环境变量` | `unsetenv` |
 | `当前目录` | `getcwd` |
 | `切换目录` | `chdir` |
 | `创建目录` | `makedirs` |
 | `建目录` | `mkdir` |
+| `删除目录` | `rmdir` |
+| `递归删目录` | `removedirs` |
 | `列出目录` | `listdir` |
 | `扫描目录` | `scandir` |
+| `遍历目录` | `walk` |
 | `删除` | `remove` |
-| `删除目录` | `rmdir` |
+| `删文件` | `remove` |
+| `删文件或无` | `unlink` |
 | `重命名` | `rename` |
+| `改名` | `rename` |
 | `覆盖重命名` | `replace` |
+| `文件状态` | `stat` |
+| `改权限` | `chmod` |
+| `读链接` | `readlink` |
+| `建链接` | `symlink` |
+| `建硬链接` | `link` |
 | `建临时文件` | `mkstemp` |
 | `系统名` | `name` |
+| `系统信息` | `uname` |
 | `分隔符` | `sep` |
+| `路径分隔符` | `pathsep` |
 | `换行符` | `linesep` |
 | `执行命令` | `system` |
 | `取进程号` | `getpid` |
+| `父进程号` | `getppid` |
+| `取用户` | `getlogin` |
+| `同步磁盘` | `sync` |
+| `杀掉进程` | `kill` |
 
 ### `运行环境` → `sys`
 
