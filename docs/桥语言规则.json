@@ -1,5 +1,5 @@
 {
-  "版本": "0.5.0",
+  "版本": "0.6.1",
   "说明": "桥语言是 Python 的源级中文方言：.bridge 转译成标准 Python 再执行。",
   "关键字": {
     "匿名函数": "lambda",
@@ -345,7 +345,7 @@
     "取整数": "getint",
     "取布尔": "getboolean",
     "取小数": "getfloat",
-    "提交": "submit",
+    "交任务": "submit",
     "结果": "result",
     "登录": "login",
     "发送": "sendmail",

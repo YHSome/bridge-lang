@@ -21,7 +21,7 @@ import traceback
 from contextlib import redirect_stdout
 from pathlib import Path
 
-版本 = '0.6.0'
+版本 = '0.6.1'
 
 
 def _抓输出(动作) -> str:

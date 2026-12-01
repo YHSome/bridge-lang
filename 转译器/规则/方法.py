@@ -141,7 +141,7 @@
     '取整数': 'getint',
     '取布尔': 'getboolean',
     '取小数': 'getfloat',
-    '提交': 'submit',
+    '交任务': 'submit',
     '结果': 'result',
     '登录': 'login',
     '发送': 'sendmail',

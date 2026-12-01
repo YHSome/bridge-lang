@@ -956,9 +956,13 @@ class 响应:
         except Exception:
             pass
 
+    close = 关闭
+
     @property
     def 正常(self) -> bool:
         return 200 <= self.状态码 < 400
+
+    items = 内容
 
     def __enter__(self) -> '响应':
         return self
