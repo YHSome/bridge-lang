@@ -231,8 +231,8 @@
 | `命令行` → `argparse` | `解析器`；`解析器.添加参数` / `添加开关` / `解析参数` | `ArgumentParser` / `add_argument` / `parse_args` |
 | `文件系统` → `shutil` | `复制` / `复制目录` / `移动` / `删除目录树` / `磁盘用量` / `打包` / `解压` / `哪找程序` | `copy2` / `copytree` / `move` / `rmtree` / `disk_usage` / `make_archive` / `unpack_archive` / `which` |
 | `临时文件` → `tempfile` | `临时文件` / `临时目录` / `临时目录名` / `创建临时文件` | `NamedTemporaryFile` / `TemporaryDirectory` / `gettempdir` |
-| `文件匹配` / `通配` → `glob` / `fnmatch` | `全部` / `逐个` / `转义`；`匹配` / `过滤` / `转正则` | `glob` / `iglob` / `escape`；`fnmatch` / `filter` / `translate` |
-| `配置文件` → `configparser` | `解析器`；`.读` / `.取值` / `.设` / `.段们` / `.项们` / `.保存` | `ConfigParser` / `read` / `get` / `set` / `sections` / `items` |
+| `文件匹配` / `通配` → `glob` / `fnmatch` | `全部` / `逐个` / `转义`；`匹配` / `过滤` / `转正则`；内建 `找文件()` 递归 | `glob` / `iglob` / `escape`；`fnmatch` / `filter` / `translate` |
+| `配置文件` → `configparser` | `解析器`；`.读` / `.取值` / `.设` / `.段们` / `.项们` / `.存盘` | `ConfigParser` / `read` / `get` / `set` / `sections` / `items` |
 | `TOML` → `tomllib` | `读文本`；`读取("x.toml")` 直接给字典 | `loads` / `load` |
 | `唯一标识` → `uuid` | `一` / `三` / `四` / `五` / `从字符串` | `uuid1` / `uuid3` / `uuid4` / `uuid5` / `UUID` |
 | `安全随机` → `secrets` | `令牌文本` / `令牌字节` / `选一个` / `比较` | `token_hex` / `token_bytes` / `choice` / `compare_digest` |
@@ -240,12 +240,12 @@
 | `精确小数` → `decimal` | `数` / `上下文` / `四舍五入` | `Decimal` / `getcontext` / `ROUND_HALF_UP` |
 | `平台信息` → `platform` | `系统` / `版本` / `机器` / `处理器` / `Python版本` | `system` / `version` / `machine` / `processor` / `python_version` |
 | `函数工具` → `functools` | `缓存` / `偏函数` / `归约` / `包装` | `lru_cache` / `partial` / `reduce` / `wraps` |
-| `单元测试` / `模拟库` → `unittest` / `unittest.mock` | `测试用例` / `主函数`；`模拟对象` / `补丁` / `调用` | `TestCase` / `main`；`Mock` / `patch` / `call` |
+| `单元测试` / `模拟库` → `unittest` / `unittest.mock` | `测试用例` / `主函数` / `断言相等` / `断言真` / `断言抛错`；`模拟对象` / `补丁` / `调用` | `TestCase` / `main`；`Mock` / `patch` / `call` |
 | `并发执行` → `concurrent.futures` | `线程池` / `进程池`；`.提交` / `.结果` / `.关停` | `ThreadPoolExecutor` / `ProcessPoolExecutor` / `submit` / `result` / `shutdown` |
 | `邮件发送` / `邮件消息` → `smtplib` / `email.message` | `SMTP`；`邮件消息` | `SMTP`；`EmailMessage` |
 | `归档文件` / `压缩流` → `tarfile` / `gzip` | `打开` / `加入` / `解压` / `名字们`；`压缩` / `解压` | `open` / `add` / `extractall` / `getnames`；`compress` / `decompress` |
 | `堆操作` / `二分查找` → `heapq` / `bisect` | `推入` / `弹出` / `建堆`；`左` / `右` / `插入左` | `heappush` / `heappop` / `heapify`；`bisect_left` / `bisect_right` |
-| `XML` → `xml.etree.ElementTree` | `解析` / `元素` / `转文本`；`.找` / `.找全部` | `fromstring` / `Element` / `tostring`；`find` / `findall` |
+| `XML` → `xml.etree.ElementTree` | `解析` / `元素` / `转文本`；`.找` / `.找全部`；`取文本()` / `取属性()` | `fromstring` / `Element` / `tostring`；`find` / `findall` |
 | `分隔表格` → `csv` | `读` / `写` / `字典读` / `字典写` | `reader` / `writer` / `DictReader` / `DictWriter` |
 
 > 模块名两种写法都认：中文别名（`数学.圆周率`）或真实模块名（`json.转字符串`、`os.path.拼接`）。
@@ -604,10 +604,10 @@ sys.meta_path.insert(0, 桥查找器())
 
 ### VS Code 插件（语法高亮 + 片段 + 运行）
 
-仓库里的 `vscode-桥语言/` 就是插件源码，安装包在 Release 的 `桥语言-vscode-0.6.1.vsix`：
+仓库里的 `vscode-桥语言/` 就是插件源码，安装包在 Release 的 `桥语言-vscode-0.6.2.vsix`：
 
 ```bash
-code --install-extension 桥语言-vscode-0.6.1.vsix
+code --install-extension 桥语言-vscode-0.6.2.vsix
 ```
 
 | 能力 | 说明 |
@@ -844,7 +844,7 @@ $ python 桥.py repl
 ## 四·五、便携包：解压到项目根就能用
 
 ```bash
-python 工具/打包.py            # 精简包 发布/桥-0.6.1.zip（约 0.17 MB）
+python 工具/打包.py            # 精简包 发布/桥-0.6.2.zip（约 0.17 MB）
 python 工具/打包.py --完整     # 完整包（教程/工具/自检/对照用例）
 ```
 
@@ -867,7 +867,7 @@ python 桥/桥.py 运行 你好.bridge
 | `pip install` / venv / requirements.txt | 不需要，包里自带全部代码 |
 | 配 PATH / 环境变量 | 不需要，所有路径从 `桥.py` 自己推 |
 | 装 exe / 改注册表 | 不需要，解压即用 |
-| 依赖冲突 | 只要 Python ≥ 3.10，纯标准库 |
+| 依赖冲突 | 只要 Python ≥ 3.11，纯标准库 |
 | 卸载 | 删掉 `桥/` 即可 |
 
 包里有什么、三步上手、常见问题：见 [快速开始.md](快速开始.md)。
@@ -893,7 +893,7 @@ $ python 自检.py
                   ok 原生 Python 可直接当 .bridge 跑
 == 跨文件导入 ==   ok 导入 工具.bridge
 
-通过 116 条，预期失败 0 条，失败 0 条（金标准 03 用了自创句式，见 金标准/说明.md；预期失败不算失败，退出码 0）
+通过 117 条，预期失败 0 条，失败 0 条（金标准 03 用了自创句式，见 金标准/说明.md；预期失败不算失败，退出码 0）
 ```
 
 `金标准/` 的 10 份 `.py` 是「正确答案」，同名 `.bridge` 现在**十份都在**（6 份手打 + 4 份参考版），
@@ -972,7 +972,7 @@ python 桥.py repl                    # 想试一句就试一句
 ├── 桥.py            命令行：运行 / 查看 / 编译 / 检查 / 规则 / 查 / 缓存 / repl / init
 ├── 桥编辑器.pyw      双击打开轻量编辑器（推荐，无黑窗）
 ├── 桥编辑器.bat      同样的入口，可把 .bridge 拖上去
-├── 自检.py           116 项自检，改完代码必跑
+├── 自检.py           117 项自检，改完代码必跑
 ├── 架构.md           数据流、目录职责、规则契约、扩展指南、踩坑记录
 ├── 交付说明.md        能力清单 + 验证数据 + 明确边界（一页看完）
 ├── docs/             截图
@@ -993,7 +993,7 @@ python 桥.py repl                    # 想试一句就试一句
 │   ├── 导入钩子.py    让 .bridge 能被 `导入`
 │   └── 规则/         ★ 所有翻译知识只放这里 ★
 │       ├── 关键字.py   如果/若/假如/对于/定义/返回 + 关系词（大于/至少/乘以…）共 108 条
-│       ├── 标准库.py   输出/求长度/区间/值错误 …（内建 81 条、异常 31 条）
+│       ├── 标准库.py   输出/求长度/区间/值错误 …（内建 84 条、异常 31 条）
 │       ├── 方法.py     对象方法：追加/内容/键/值/排序（106 条，点号后生效）
 │       ├── 语法糖.py   ★ 整行重写：重复执行N次 / 对于每个 / 如果…那么 / 设…为 / 一直重复（51 条）
 │       ├── 报错.py     报错中文化（异常名 27 条 + 消息句式 30 条）
@@ -1043,7 +1043,7 @@ python 桥.py 查 长度                               # 查一个词的映射�
 python 桥.py repl                                 # 交互式试写（不建文件）
 python 桥.py init 我的第一项目                        # 生成能跑的起步工程
 python 转译器/编辑器.py                            # 打开编辑器（或双击 桥编辑器.pyw）
-python 自检.py                                     # 116 项（含金标准比对）
+python 自检.py                                     # 117 项（含金标准比对）
 python 工具/基准.py                                 # 转译/缓存耗时基准
 ```
 

@@ -21,7 +21,7 @@ import traceback
 from contextlib import redirect_stdout
 from pathlib import Path
 
-版本 = '0.6.1'
+版本 = '0.6.2'
 
 
 def _抓输出(动作) -> str:
@@ -160,7 +160,8 @@ def _调用工具(名: str, 参数: dict) -> tuple[str, bool]:
         if 名 == '桥_查词':
             return _查词(str(参数.get('词', ''))), False
         if 名 == '桥_检查':
-            return _检查(参数), False
+            文本 = _检查(参数)
+            return 文本, 文本.startswith('❌')
         if 名 == '桥_查看':
             return _查看(参数), False
         if 名 == '桥_规则':

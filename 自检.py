@@ -1645,6 +1645,9 @@ def main() -> int:
             检查 = 发({'jsonrpc': '2.0', 'id': 4, 'method': 'tools/call',
                       'params': {'name': '桥_检查', 'arguments': {'源码': '输出（1）'}}})
             断言('通过' in 检查['result']['content'][0]['text'], '检查结果不对')
+            坏 = 发({'jsonrpc': '2.0', 'id': 5, 'method': 'tools/call',
+                    'params': {'name': '桥_检查', 'arguments': {'源码': '如果 1'}}})
+            断言(坏['result']['isError'] is True, '编译失败时 isError 应为 true')
         finally:
             进程.stdin.close()
             进程.wait(timeout=15)
@@ -1855,6 +1858,21 @@ def main() -> int:
             shutil.rmtree(临时, ignore_errors=True)
 
     检查('运行时对象别名（数据库.提交 / 响应.内容/关闭）', 运行时别名)
+    def 不劫持():
+        """变量名不是模块；用户类的方法不被全局方法表改写"""
+        译文 = 转译('系统 = 1\n输出（系统.名）\n')
+        断言('os.名' not in 译文, f'变量 系统 被当成 os 模块：{译文!r}')
+
+        源码 = ('类 甲:\n    定义 内容(自己):\n        返回 7\n\n'
+                '输出（甲().内容()）\n')
+        译文 = 转译(源码)
+        断言('.items' not in 译文 and '.内容()' in 译文,
+             f'用户类的方法被方法表改写：{译文!r}')
+        输出 = 抓输出(lambda: 运行源码(源码, '<不劫持>'))
+        断言('7' in 输出, f'用户类方法运行不对：{输出!r}')
+
+    检查('变量/用户类方法不被劫持', 不劫持)
+
 
 
 

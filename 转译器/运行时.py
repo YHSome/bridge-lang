@@ -45,6 +45,9 @@ def 运行时名字() -> dict:
         '桥运行': 桥运行,
         '桥并行': 桥并行,
         '桥主目录': 桥主目录,
+        '桥找文件': 桥找文件,
+        '桥取属性': 桥取属性,
+        '桥取文本': 桥取文本,
         '桥读取': 桥读取,
         '桥新建': 桥新建,
         '桥删除': 桥删除,
@@ -1027,6 +1030,21 @@ def 桥发请求(网址: str, 数据=None, 方法: str = 'POST', 头部: dict | 
 
 def 桥主目录() -> str:
     return str(Path.home())
+
+
+
+def 桥取文本(节点) -> str:
+    return getattr(节点, 'text', None) or ''
+
+
+def 桥取属性(节点, 名: str, 默认=None):
+    return 节点.get(名, 默认)
+
+
+def 桥找文件(模式: str) -> list[str]:
+    import glob
+
+    return sorted(glob.glob(模式, recursive=True))
 
 
 def 桥读取(路径):
